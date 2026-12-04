@@ -78,5 +78,17 @@
   "mount": "plinth",
   "use": "the big plaza version",
   "line": "16:9 · plays landscape 960 × 540"
+ },
+ "plazaFloor": {
+  "label": "PLAZA",
+  "px": [
+   960,
+   540
+  ],
+  "w": 24,
+  "bottom": 7,
+  "mount": "floor wells",
+  "use": "the plaza display, projected from six floor wells",
+  "line": "16:9 · plays landscape 960 × 540"
  }
 }
