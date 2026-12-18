@@ -14,6 +14,8 @@ window.CATEGORIES = {
   "poster-series": "Poster series",
   "book-covers": "Book covers",
   editorial: "Editorial layout",
+  website: "3D website",
+  story: "Interactive story",
 };
 
 window.WORKS = [
@@ -130,6 +132,51 @@ window.WORKS = [
       { src: "assets/works/image-journal/16-page-15.jpg", alt: "Image Journal booklet, page 15" },
       { src: "assets/works/image-journal/17-page-16.jpg", alt: "Image Journal booklet, page 16" },
       { src: "assets/works/image-journal/18-page-17.jpg", alt: "Image Journal booklet, page 17" },
+    ],
+  },
+  {
+    id: "inkline-city",
+    title: "Inkline City",
+    category: "website",
+    year: 2026,
+    client: "Personal project",
+    role: "Designer",
+    summary: "My portfolio as a 3D city you can walk through. Each district shows one kind of work on its screens and signs, with a landmark you can see from afar.",
+    // Shown on the project page as a button that opens the site in a new tab.
+    link: { label: "Visit the 3D city", href: "https://unfaintedstar26.github.io/portfolio/city/index.html" },
+    deliverables: ["3D city with four districts", "Four landmark buildings", "Guide mascot", "Works billboard and city map"],
+    rows: [1, 1, 2, 2],
+    images: [
+      { src: "assets/works/inkline-city/01-city-overview.jpg", alt: "Inkline City seen from above: dark streets and buildings with red lights around a central plaza" },
+      { src: "assets/works/inkline-city/02-bevel-yard.jpg", alt: "Bevel Yard district from above, with the Vertex Orbit landmark and its hologram ring" },
+      { src: "assets/works/inkline-city/03-cipher-drum.jpg", alt: "Cipher Drum, the Headline Ward landmark: a round tower with a large screen and red signs" },
+      { src: "assets/works/inkline-city/04-halftone-tower.jpg", alt: "Halftone Tower, the Screenprint Yards landmark, with its big screen and poster sign" },
+      { src: "assets/works/inkline-city/05-signet-gate.jpg", alt: "Signet Gate, the Trademark Lane landmark, with its identity screen" },
+      { src: "assets/works/inkline-city/06-vertex-orbit.jpg", alt: "Vertex Orbit, the Bevel Yard landmark, with its screen and antenna" },
+    ],
+  },
+  {
+    id: "treasure-keeper",
+    title: "Treasure Keeper",
+    category: "story",
+    year: 2026,
+    client: "Personal project",
+    role: "Illustration and coding",
+    // Optional: shown as a Tools fact on the project page.
+    tools: "Visual Studio Code, Clip Studio Paint",
+    summary: "An illustrated story where you choose the path. An explorer goes into the forest to find a potion that restores health; each choice leads somewhere new, and the story has two endings.",
+    // Shown on the project page as a button that opens the story in a new tab.
+    // note: a short line shown beside the button.
+    link: { label: "Play the story", href: "../treasure-keeper/index.html", note: "Plays on a computer" },
+    deliverables: ["15 pages", "Choices on every path", "Two endings", "Slide-in page animations"],
+    rows: [1, 2, 2, 1],
+    images: [
+      { src: "assets/works/treasure-keeper/01-forest-paths.jpg", alt: "The title page: three ways into the forest, with the explorer at the start of the path" },
+      { src: "assets/works/treasure-keeper/02-snake.jpg", alt: "The explorer with her knife as a snake comes up behind her, with a close-up of her scared face" },
+      { src: "assets/works/treasure-keeper/03-beast.jpg", alt: "A white beast inside a split tree, with a close-up of the explorer's hand on her knife" },
+      { src: "assets/works/treasure-keeper/04-captured.jpg", alt: "The explorer raising her fist at the man holding her" },
+      { src: "assets/works/treasure-keeper/05-standoff.jpg", alt: "Seen from above: the explorer points her knife and the man gives up beside the beast" },
+      { src: "assets/works/treasure-keeper/06-thank-you.jpg", alt: "Two hands holding the red potion, with the beast at the cave behind" },
     ],
   },
 ];

@@ -13,17 +13,14 @@
   STILL TO FILL (owner): name, email and the social links below are placeholders.
 */
 window.SITE = {
-  // The site's name, shown large at the top left of every page.
-  brand: "Portfolio",
+  // The site's name, shown large at the top left of every page and in the browser tab.
+  brand: "MELVIN’S PORTFOLIO",
 
-  // Your name. Used in the browser tab, the credits and the copyright line.
+  // Your name. Used in the copyright line.
   name: "Melvin Minchala",
 
-  // Shown in the browser tab after your name.
-  pageTitle: "Graphic design portfolio",
-
   // The short summary search engines and link previews show.
-  description: "Campaigns, poster series, book covers and editorial layouts by Your Name.",
+  description: "Campaigns, poster series, book covers and editorial layouts by Melvin Minchala.",
 
   // The pitch bar just under the banner: one headline and one short paragraph. Rewrite freely.
   pitch: {
@@ -46,6 +43,8 @@ window.SITE = {
     // The two lines over the banner, between the clouds and the buildings.
     title: "MELVIN MINCHALA",
     subtitle: "GRAPHIC DESIGN PORTFOLIO",
+    // How the banner moves (js/hero.js). Open the page with ?tune=1 for sliders and a Copy values button.
+    motion: { cloudSpeed: 14, birdCount: 4, birdEvery: 9, windowEvery: 3.5, stars: 46 },
   },
 
   // The links at the top of the page.
@@ -58,8 +57,6 @@ window.SITE = {
   // The list of all your projects.
   work: {
     title: "Selected work",
-    // Leave empty to show a count of your projects automatically.
-    intro: "",
   },
 
   // One project shown large on the home page: the id of a project from js/works.js,
@@ -78,8 +75,6 @@ window.SITE = {
 
   // The last section of the page.
   contact: {
-    headline: "Let’s work together.",
-    bio: "Have a campaign, poster series or publication in mind? Send a short note.",
     // Leave "" to hide it; add your usual turnaround times here if you want them shown.
     turnaround: "",
     elsewhereLabel: "Elsewhere",

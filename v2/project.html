@@ -4,29 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
-  <title>Project — Your Name</title>
-  <meta name="description" content="Project details from the portfolio of Your Name.">
+  <title>Project — MELVIN’S PORTFOLIO</title>
+  <meta name="description" content="Project details from the portfolio of Melvin Minchala.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/a-header.css">
   <link rel="stylesheet" href="css/grid.css">
+  <link rel="stylesheet" href="css/type.css">
   <script src="js/frame.js"></script>
   <script src="content.js"></script>
   <script src="js/works.js" defer></script>
   <script src="js/grid.js" defer></script>
   <script src="js/main.js" defer></script>
   <script>
-    /* Names, emails and the header brand follow content.js. Runs after the deferred main.js has rendered the project. */
+    /* The email, copyright name and header brand follow content.js. Runs after the deferred main.js has rendered the project. */
     document.addEventListener("DOMContentLoaded", function () {
       var SITE = window.SITE || {};
-      var name = SITE.name || "Your Name";
-      var email = SITE.email || "hello@yourname.com";
-      document.title = document.title.replace("Your Name", name);
-      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      for (var n; (n = walker.nextNode());) {
-        if (/Your Name|hello@yourname\.com/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Your Name/g, name).replace(/hello@yourname\.com/g, email);
-      }
-      document.querySelectorAll('a[href="mailto:hello@yourname.com"]').forEach(function (a) { a.href = "mailto:" + email; });
+      if (SITE.email) document.querySelectorAll(".footer-email").forEach(function (a) { a.href = "mailto:" + SITE.email; a.textContent = SITE.email; });
+      if (SITE.name) document.querySelector(".footer-meta .label").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
       if (SITE.brand) document.querySelector(".a-name").textContent = SITE.brand;
+      /* Social links from content.js; one still on its "#" placeholder stays hidden until it has a real address. */
+      var socials = document.querySelector(".socials");
+      (SITE.social || []).forEach(function (s) {
+        if (!s || !s.label || !s.url || s.url === "#") return;
+        var a = document.createElement("a");
+        a.href = s.url;
+        a.textContent = s.label;
+        socials.appendChild(document.createElement("li")).appendChild(a);
+      });
+      socials.hidden = !socials.children.length;
     });
   </script>
 </head>
@@ -43,25 +48,19 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <noscript><p class="notice">Turn on JavaScript to browse the work, or email <a href="mailto:hello@yourname.com">hello@yourname.com</a>.</p></noscript>
+    <noscript><p class="notice">Turn on JavaScript to browse the work, or email <a href="mailto:melvinexpress@gmail.com">melvinexpress@gmail.com</a>.</p></noscript>
     <div data-project></div>
     <noscript><p><a class="button" href="index.html#work">See all work</a></p></noscript>
   </main>
 
   <footer class="site-footer">
     <div>
-      <h2>Let’s work together</h2>
       <p class="label">Available for freelance projects</p>
-      <a class="footer-email" href="mailto:hello@yourname.com">hello@yourname.com</a>
+      <a class="footer-email" href="mailto:melvinexpress@gmail.com">melvinexpress@gmail.com</a>
     </div>
-    <ul class="socials" aria-label="Social links">
-      <li><a href="#">Instagram @yourname</a></li>
-      <li><a href="#">Behance @yourname</a></li>
-      <li><a href="#">LinkedIn @yourname</a></li>
-    </ul>
+    <ul class="socials" aria-label="Social links" hidden></ul>
     <div class="footer-meta">
-      <p class="label">© 2026 Your Name</p>
-      <p class="label">City, Country</p>
+      <p class="label">© 2026 Melvin Minchala</p>
     </div>
   </footer>
 </body>

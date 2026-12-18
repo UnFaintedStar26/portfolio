@@ -15,20 +15,18 @@
 .pitch-title {
   margin: 0;
   max-width: 20ch;
-  font: 600 clamp(1.777rem, 3.4vw, 3.157rem)/1.12 var(--display);
-  letter-spacing: -0.035em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 .pitch-support {
   max-width: 46ch;
   margin: 0;
-  font: 400 1rem/1.6 var(--text);
+  line-height: 1.6;
   color: var(--white);
   text-wrap: pretty;
 }
-.pitch:not(:has(.pitch-title)) .pitch-support { max-width: 52ch; font-size: clamp(1.125rem, 1.6vw, 1.333rem); }
+.pitch:not(:has(.pitch-title)) .pitch-support { max-width: 52ch; }
 
 @media (max-width: 760px) {
   .pitch { flex-direction: column; align-items: flex-start; }
-  .pitch-title { font-size: clamp(1.5rem, 6.6vw, 2.369rem); }
 }

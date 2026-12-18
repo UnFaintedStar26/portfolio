@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/a.css">
   <link rel="stylesheet" href="css/a-header.css">
   <link rel="stylesheet" href="css/pitch.css">
+  <link rel="stylesheet" href="css/type.css">
   <script src="js/frame.js"></script>
 </head>
 <body>
@@ -46,7 +47,6 @@
       <span class="grid-field grid-field--pause" aria-hidden="true"><span class="grid-field-lit"></span></span>
       <div class="work-head">
         <h2 id="work-title" data-site="work.title"></h2>
-        <p class="fine" id="work-count"></p>
       </div>
       <div class="index" id="index">
         <ul class="titles" id="titles"></ul>
@@ -61,26 +61,21 @@
           <span class="grid-field grid-field--spot" id="spot-grid" aria-hidden="true"><span class="grid-field-lit"></span></span>
           <img id="spot-img" alt="">
         </div>
-        <span class="grid-field grid-field--plate" data-fit="y" data-from="#spot-meta" data-to="#spot-summary" data-span=".spot-plate" aria-hidden="true"><span class="grid-field-lit"></span></span>
+        <span class="grid-field grid-field--plate" data-fit="y" data-from="#spot-title" data-to="#spot-summary" data-span=".spot-plate" aria-hidden="true"><span class="grid-field-lit"></span></span>
         <p class="spot-miss" id="spot-miss" aria-hidden="true"></p>
         <div class="spot-plate">
           <h2 id="spot-title"></h2>
-          <p class="fine" id="spot-meta"></p>
           <p class="spot-summary" id="spot-summary"></p>
           <p class="fine spot-approach" id="spot-approach"></p>
           <a class="spot-link" id="spot-link" data-site="spotlight.linkLabel"></a>
-          <p class="credits-line" id="spot-credit"></p>
         </div>
         <button class="spot-pause" id="spot-pause" type="button" aria-pressed="false">Pause motion</button>
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" aria-label="Contact">
       <span class="grid-field grid-field--contact" aria-hidden="true"><span class="grid-field-lit"></span></span>
-      <span class="grid-field grid-field--bio" data-fit="y" data-from=".bio" data-to=".mail" aria-hidden="true"><span class="grid-field-lit"></span></span>
       <span class="grid-field grid-field--mail" data-fit="x" data-from=".mail" aria-hidden="true"><span class="grid-field-lit"></span></span>
-      <h2 id="contact-title" data-site="contact.headline"></h2>
-      <p class="bio" data-site="contact.bio"></p>
       <p class="mail-line"><a class="mail" data-email="split"></a></p>
       <p class="turnaround" data-site="contact.turnaround"></p>
       <p class="small-print" id="pdf">
@@ -112,6 +107,7 @@
   <script src="js/works.js"></script>
   <script src="js/grid.js"></script>
   <script src="js/a.js"></script>
+  <script src="js/hero.js"></script>
   <script src="js/pitch.js"></script>
 </body>
 </html>

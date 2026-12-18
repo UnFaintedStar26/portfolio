@@ -16,9 +16,7 @@
   align-items: center;
   min-height: 44px;
   margin: 0;
-  font: 700 clamp(1.333rem, 2.4vw, 2.369rem)/1 "Space Grotesk", sans-serif;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
+  line-height: 1;
   text-decoration: none;
   color: #FFFFFF;
   /* The red pass, printed slightly out of register under the white. */
@@ -26,9 +24,11 @@
 }
 .a-nav {
   display: flex;
+  /* the capital labels run wider than a phone: the last links go to a second row instead of off screen */
+  flex-wrap: wrap;
   gap: clamp(0.25rem, 1vw, 1rem);
   margin-right: -0.5rem;
-  font: 500 0.9375rem/1 "Inter", sans-serif;
+  line-height: 1;
 }
 .a-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 0.5rem; color: #FFFFFF; text-decoration: none; }
 .a-nav a:hover { text-decoration: underline; text-decoration-color: #CE3029; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }

@@ -11,8 +11,7 @@
 
   var WORKS = window.WORKS || [];
   var CATEGORY = window.CATEGORIES || {};
-  var SITE_NAME = "Your Name";
-  var EMAIL = "hello@yourname.com";
+  var SITE_NAME = (window.SITE && window.SITE.brand) || "MELVIN’S PORTFOLIO";
 
   /* Tiny element builder: h("a", { href: "#" }, [children or text]). */
   function h(tag, attrs, children) {
@@ -116,13 +115,18 @@
           gridField("p-head"),
           categoryLabel(work),
           h("h1", { "class": "project-title" }, work.title),
-          h("p", { "class": "project-summary" }, work.summary)
+          h("p", { "class": "project-summary" }, work.summary),
+          work.link ? h("p", { "class": "project-link" }, [
+            h("a", { "class": "button", href: work.link.href, target: "_blank", rel: "noopener" }, work.link.label),
+            work.link.note ? h("span", { "class": "label" }, work.link.note) : null
+          ]) : null
         ]),
         h("dl", { "class": "project-facts" }, [
           fact("Client", work.client),
           work.started ? fact(work.dateLabel || "Started", work.started) : fact("Year", work.year),
           fact("Category", CATEGORY[work.category]),
           fact("Role", work.role),
+          work.tools ? fact("Tools", work.tools) : null,
           fact("Images", work.images.length)
         ]),
         story.length ? h("div", { "class": "project-text" }, [gridField("p-text")].concat(story)) : null,
@@ -130,12 +134,6 @@
         h("nav", { "class": "project-pager", "aria-label": "More projects" }, [
           h("a", { href: projectHref(prev), rel: "prev" }, [h("span", { "class": "label" }, "← Previous"), h("span", { "class": "pager-title" }, prev.title)]),
           h("a", { href: projectHref(next), rel: "next" }, [h("span", { "class": "label" }, "Next →"), h("span", { "class": "pager-title" }, next.title)])
-        ]),
-        h("section", { "class": "project-contact", "aria-labelledby": "project-contact-title" }, [
-          gridField("p-contact"),
-          h("h2", { id: "project-contact-title" }, "Have a project like this in mind?"),
-          h("p", {}, "Tell me about it."),
-          h("a", { "class": "button", href: "mailto:" + EMAIL }, "Email " + EMAIL)
         ])
       ]));
     }

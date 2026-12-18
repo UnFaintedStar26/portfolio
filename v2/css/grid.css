@@ -32,11 +32,7 @@
   top: -2rem; right: -1rem; bottom: -2rem; width: 58%;
   --shape: polygon(8% 10%, 30% 10%, 30% 0%, 62% 0%, 62% 8%, 92% 8%, 92% 28%, 100% 28%, 100% 74%, 84% 74%, 84% 100%, 46% 100%, 46% 90%, 14% 90%, 14% 70%, 0% 70%, 0% 34%, 8% 34%);
 }
-.grid-field--p-contact {
-  top: -2rem; right: 0; bottom: -2rem; width: min(40vw, 34rem);
-  --shape: polygon(12% 0%, 60% 0%, 60% 10%, 100% 10%, 100% 80%, 76% 80%, 76% 100%, 30% 100%, 30% 88%, 0% 88%, 0% 22%, 12% 22%);
-}
 @media (max-width: 640px) {
-  .grid-field--p-head, .grid-field--p-contact { width: 70%; }
+  .grid-field--p-head { width: 70%; }
   .grid-field--p-text { width: 90%; }
 }

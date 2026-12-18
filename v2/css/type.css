@@ -1,0 +1,50 @@
+/* The classic site's type: three treatments on one scale shared by every page (Casper 12-18: "three or less" font
+   styles and sizes per page). Every text element takes one of them; no other stylesheet sets font family, size,
+   weight, letter case or letter spacing. Loaded last on index.html and project.html. */
+:root {
+  --type-head-size: clamp(1.625rem, 1rem + 2vw, 2.5rem);
+  --type-body-size: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);
+  --type-label-size: 0.75rem;
+}
+
+/* 2 Body: Inter regular. Everything not listed below. */
+body, button {
+  font-family: "Inter", sans-serif;
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 1 Heading: Space Grotesk bold. */
+h1, h2, h3, .a-name, .hero-name, .row-title, .pager-title, .mail, .spot-miss, .scope[data-miss]::after, .cover-miss,
+.pitch-title, .banner-label {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: var(--type-head-size);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* The Selected work heading and its project titles in capitals (Casper 12-18). The text stays as written in works.js;
+   it is the same heading treatment already shown in capitals by the brand, the hero name and the spotlight title. */
+.work-head h2, .row-title { text-transform: uppercase; }
+
+/* 3 Label: small Inter medium capitals. */
+.label, .fine, .row-meta, .a-nav, .hero-role, .button, .back-link, .skip-link, .spot-pause, .spot-link,
+.small-print strong, dt {
+  font-family: "Inter", sans-serif;
+  font-size: var(--type-label-size);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Running paragraphs that sit in the small grey style keep the body treatment. */
+.fine.spot-approach, .small-print {
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}

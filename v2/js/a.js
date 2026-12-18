@@ -20,9 +20,8 @@
   document.querySelectorAll("[data-site]").forEach((el) => put(el, pick(el.dataset.site)));
 
   const name = SITE.name || "";
-  document.title = [name, SITE.pageTitle].filter(Boolean).join(". ") || document.title;
+  document.title = SITE.brand || document.title;
   document.querySelector('meta[name="description"]').content = SITE.description || "";
-  put($("spot-credit"), name && `Designed by ${name}®`);
   put($("copyright"), name && `© ${new Date().getFullYear()} ${name}®.`);
 
   const email = SITE.email || "";
@@ -37,7 +36,8 @@
   });
 
   const social = $("social");
-  const links = (SITE.social || []).filter((s) => s && s.label).map((s) => {
+  /* A link still on its "#" placeholder stays hidden, with its label, until it has a real address. */
+  const links = (SITE.social || []).filter((s) => s && s.label && s.url && s.url !== "#").map((s) => {
     const a = Object.assign(document.createElement("a"), { href: s.url || "#", textContent: s.label });
     /* Off-site profiles leave the viewer frame the site is shown in. */
     if (/^https?:/.test(a.getAttribute("href"))) Object.assign(a, { rel: "me", target: "_parent" });
@@ -45,6 +45,7 @@
   });
   social.replaceChildren(...links.flatMap((a, i) => (i ? [", ", a] : [a])), links.length ? "." : "");
   social.hidden = !links.length;
+  social.previousElementSibling.hidden = !links.length;
 
   /* Hero banner: shown only once it has loaded, so a missing file leaves the labelled placeholder, never a broken image. */
   const banner = $("banner");
@@ -84,8 +85,6 @@
       e.target.replaceWith(Object.assign(document.createElement("span"), { className: "row-cover cover-miss", textContent: works[i].title, ariaHidden: "true" }));
     }, { once: true });
   });
-  const intro = SITE.work && SITE.work.intro;
-  $("work-count").textContent = intro || (works.length ? `${works.length} ${works.length === 1 ? "project" : "projects"}.` : "");
 
   /* Spotlight: one image from one project, shown whole on a stepped grid, turning slowly like a gyroscope. */
   const spotCfg = SITE.spotlight || {};
@@ -100,8 +99,8 @@
   const poster = { w: 2, h: 3 };
   const sheet = { x: 0, y: 0, w: 0, h: 0 };
   if (spot) {
-    $("spot-title").textContent = spot.title;
-    $("spot-meta").textContent = meta(spot);
+    /* The spotlight headline in capitals (Casper 12-18), set in the text so it stays the heading treatment */
+    $("spot-title").textContent = spot.title.toUpperCase();
     $("spot-summary").textContent = spot.summary;
     put($("spot-approach"), spot.approach);
     $("spot-link").href = `project.html?id=${spot.id}`;
@@ -232,13 +231,16 @@
     if (state.zone === "cover") return { x: state.px, y: state.py, r: AIM_R, ...LOOK.aim };
     if (!narrow.matches) return { ...center(scopeEl), ...LOOK.lock };
     if (state.row) return { ...coverAt(state.row.querySelector(".row-cover")), ...LOOK.lock };
-    return { x: innerWidth / 2, y: innerHeight * 3, r: AIM_R, ...LOOK.lock };
+    return { x: innerWidth / 2, y: -scrollY - innerHeight, r: AIM_R, ...LOOK.lock };
   }
-  /* Every pose keeps the whole reticle, cross arms included, at least the page's side padding inside the viewport. */
+  /* Every pose keeps the whole reticle, cross arms included, at least the page's side padding inside the viewport.
+     The pose is then held in page coordinates (Casper 12-18: the crosshair must not move when he scrolls): the mark
+     scrolls with the page like the poster under it, instead of chasing it from a fixed spot on screen. */
   function goal() {
     const g = aimAt();
     const reach = g.r * g.ring * Math.max(1, g.cout);
-    g.x = clamp(g.x, edge + reach, Math.max(edge + reach, innerWidth - edge - reach));
+    g.x = clamp(g.x, edge + reach, Math.max(edge + reach, innerWidth - edge - reach)) + scrollX;
+    g.y += scrollY;
     return g;
   }
 
@@ -258,7 +260,7 @@
   function frame() {
     const g = goal();
     /* A home that has scrolled away is reached at once, so the mark never streaks across the screen to get there. */
-    const away = g.y + g.r < 0 || g.y - g.r > innerHeight;
+    const away = g.y - scrollY + g.r < 0 || g.y - scrollY - g.r > innerHeight;
     let moving = false;
     for (const k in g) {
       const delta = g[k] - cur[k];
