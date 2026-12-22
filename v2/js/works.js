@@ -148,11 +148,11 @@ window.WORKS = [
     rows: [1, 1, 2, 2],
     images: [
       { src: "assets/works/inkline-city/01-city-overview.jpg", alt: "Inkline City seen from above: dark streets and buildings with red lights around a central plaza" },
-      { src: "assets/works/inkline-city/02-bevel-yard.jpg", alt: "Bevel Yard district from above, with the Vertex Orbit landmark and its hologram ring" },
+      { src: "assets/works/inkline-city/02-bevel-yard.jpg", alt: "Extrude Yard district from above, with the Vertex Orbit landmark and its hologram ring" },
       { src: "assets/works/inkline-city/03-cipher-drum.jpg", alt: "Cipher Drum, the Headline Ward landmark: a round tower with a large screen and red signs" },
       { src: "assets/works/inkline-city/04-halftone-tower.jpg", alt: "Halftone Tower, the Screenprint Yards landmark, with its big screen and poster sign" },
       { src: "assets/works/inkline-city/05-signet-gate.jpg", alt: "Signet Gate, the Trademark Lane landmark, with its identity screen" },
-      { src: "assets/works/inkline-city/06-vertex-orbit.jpg", alt: "Vertex Orbit, the Bevel Yard landmark, with its screen and antenna" },
+      { src: "assets/works/inkline-city/06-vertex-orbit.jpg", alt: "Vertex Orbit, the Extrude Yard landmark, with its screen and antenna" },
     ],
   },
   {
